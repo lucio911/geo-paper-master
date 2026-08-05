@@ -1,0 +1,543 @@
+{
+  "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "A locator stable only for the same source hash and parser version.",
+      "properties": {
+        "anchor_precision": {
+          "$ref": "#/$defs/AnchorPrecision"
+        },
+        "anchor_type": {
+          "$ref": "#/$defs/AnchorType"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "block_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Index"
+        },
+        "document_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "line_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Index"
+        },
+        "locator": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Locator",
+          "type": "string"
+        },
+        "page_number": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Number"
+        },
+        "paragraph_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paragraph Index"
+        },
+        "parser_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "subsection": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subsection"
+        }
+      },
+      "required": [
+        "document_id",
+        "source_hash",
+        "parser_version",
+        "locator",
+        "anchor_type",
+        "anchor_precision"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "AnchorPrecision": {
+      "enum": [
+        "document",
+        "page",
+        "section",
+        "paragraph",
+        "sentence",
+        "span",
+        "block"
+      ],
+      "title": "AnchorPrecision",
+      "type": "string"
+    },
+    "AnchorType": {
+      "enum": [
+        "section",
+        "subsection",
+        "paragraph",
+        "line",
+        "page",
+        "block",
+        "bbox"
+      ],
+      "title": "AnchorType",
+      "type": "string"
+    },
+    "ClaimEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Anchor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "claim_type": {
+          "$ref": "#/$defs/ClaimType"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "external_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "linked_claim_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Linked Claim Ids",
+          "type": "array"
+        },
+        "linked_evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Linked Evidence Ids",
+          "type": "array"
+        },
+        "origin": {
+          "$ref": "#/$defs/EvidenceOrigin"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        },
+        "support_status": {
+          "enum": [
+            "supports",
+            "partially_supports",
+            "contradicts",
+            "not_verified"
+          ],
+          "title": "Support Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "origin",
+        "claim_type",
+        "statement",
+        "excerpt",
+        "support_status",
+        "confidence"
+      ],
+      "title": "ClaimEvidence",
+      "type": "object"
+    },
+    "ClaimType": {
+      "enum": [
+        "research_question",
+        "hypothesis",
+        "contribution",
+        "method",
+        "data",
+        "result",
+        "discussion",
+        "conclusion"
+      ],
+      "title": "ClaimType",
+      "type": "string"
+    },
+    "EvidenceOrigin": {
+      "enum": [
+        "manuscript",
+        "external_source",
+        "model_inference",
+        "rule"
+      ],
+      "title": "EvidenceOrigin",
+      "type": "string"
+    },
+    "ExternalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed_at": {
+          "format": "date-time",
+          "title": "Accessed At",
+          "type": "string"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Hash"
+        },
+        "source_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Label",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/ExternalVerificationStatus"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_label",
+        "accessed_at",
+        "verification_status"
+      ],
+      "title": "ExternalSource",
+      "type": "object"
+    },
+    "ExternalVerificationStatus": {
+      "enum": [
+        "VERIFIED",
+        "PARTIAL",
+        "NOT_VERIFIED",
+        "INACCESSIBLE",
+        "RETRACTED"
+      ],
+      "title": "ExternalVerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Claim",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/ClaimEvidence"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "excerpt": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "external_sources": {
+      "items": {
+        "$ref": "#/$defs/ExternalSource"
+      },
+      "title": "External Sources",
+      "type": "array"
+    },
+    "finding_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "manuscript_anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Anchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "module": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Module",
+      "type": "string"
+    },
+    "recommendation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "rejection_risk": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Rejection Risk",
+      "type": "number"
+    },
+    "resolution_status": {
+      "default": "OPEN",
+      "enum": [
+        "OPEN",
+        "RESOLVED",
+        "DISMISSED"
+      ],
+      "title": "Resolution Status",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "BLOCKER",
+        "MAJOR",
+        "MINOR",
+        "NOTE"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "SUPPORTED",
+        "PARTIAL",
+        "UNSUPPORTED",
+        "NOT_VERIFIED",
+        "NOT_CHECKED",
+        "OCR_REQUIRED",
+        "INCONCLUSIVE"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id",
+    "module",
+    "claim",
+    "excerpt",
+    "severity",
+    "status",
+    "evidence",
+    "confidence",
+    "rejection_risk",
+    "recommendation"
+  ],
+  "title": "ReviewFinding",
+  "type": "object"
+}

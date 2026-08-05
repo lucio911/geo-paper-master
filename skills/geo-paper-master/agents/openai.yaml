@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geo Master"
+  short_description: "Evidence-grounded civil and geotechnical paper review."
+  default_prompt: "Use $geo-paper-master to prepare an evidence-grounded civil and geotechnical review workspace."

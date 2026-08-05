@@ -1,0 +1,803 @@
+{
+  "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "A locator stable only for the same source hash and parser version.",
+      "properties": {
+        "anchor_precision": {
+          "$ref": "#/$defs/AnchorPrecision"
+        },
+        "anchor_type": {
+          "$ref": "#/$defs/AnchorType"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "block_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Index"
+        },
+        "document_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "line_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Index"
+        },
+        "locator": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Locator",
+          "type": "string"
+        },
+        "page_number": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Number"
+        },
+        "paragraph_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paragraph Index"
+        },
+        "parser_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "subsection": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subsection"
+        }
+      },
+      "required": [
+        "document_id",
+        "source_hash",
+        "parser_version",
+        "locator",
+        "anchor_type",
+        "anchor_precision"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "AnchorPrecision": {
+      "enum": [
+        "document",
+        "page",
+        "section",
+        "paragraph",
+        "sentence",
+        "span",
+        "block"
+      ],
+      "title": "AnchorPrecision",
+      "type": "string"
+    },
+    "AnchorType": {
+      "enum": [
+        "section",
+        "subsection",
+        "paragraph",
+        "line",
+        "page",
+        "block",
+        "bbox"
+      ],
+      "title": "AnchorType",
+      "type": "string"
+    },
+    "CitationOccurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "citation_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "citation_style": {
+          "enum": [
+            "numeric",
+            "author_year",
+            "unknown"
+          ],
+          "title": "Citation Style",
+          "type": "string"
+        },
+        "parse_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Parse Confidence",
+          "type": "number"
+        },
+        "reference_keys": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reference Keys",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citation_id",
+        "reference_keys",
+        "text",
+        "anchor",
+        "citation_style",
+        "parse_confidence"
+      ],
+      "title": "CitationOccurrence",
+      "type": "object"
+    },
+    "DocumentManifest": {
+      "additionalProperties": false,
+      "description": "Public document identity; a local ``source_path`` is intentionally absent.",
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "pdf",
+            "docx",
+            "txt",
+            "md",
+            "tex",
+            "html",
+            "unknown"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "page_count": {
+          "minimum": 0,
+          "title": "Page Count",
+          "type": "integer"
+        },
+        "parse_engine": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Parse Engine",
+          "type": "string"
+        },
+        "parse_status": {
+          "enum": [
+            "not_run",
+            "parsed",
+            "partial",
+            "ocr_required",
+            "failed"
+          ],
+          "title": "Parse Status",
+          "type": "string"
+        },
+        "parser_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "source_label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Label",
+          "type": "string"
+        },
+        "text_coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Text Coverage",
+          "type": "number"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "source_label",
+        "source_hash",
+        "format",
+        "parse_engine",
+        "parse_status",
+        "parser_version",
+        "text_coverage",
+        "page_count",
+        "created_at"
+      ],
+      "title": "DocumentManifest",
+      "type": "object"
+    },
+    "ObjectDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "detection_method": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detection Method",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "normalized_label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Normalized Label",
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "object_type": {
+          "enum": [
+            "figure",
+            "table"
+          ],
+          "title": "Object Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id",
+        "object_type",
+        "label",
+        "normalized_label",
+        "detection_method",
+        "confidence",
+        "anchor"
+      ],
+      "title": "ObjectDefinition",
+      "type": "object"
+    },
+    "ObjectReference": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "normalized_label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Normalized Label",
+          "type": "string"
+        },
+        "object_type": {
+          "enum": [
+            "figure",
+            "table"
+          ],
+          "title": "Object Type",
+          "type": "string"
+        },
+        "raw_text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "reference_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id",
+        "object_type",
+        "label",
+        "normalized_label",
+        "text",
+        "raw_text",
+        "anchor"
+      ],
+      "title": "ObjectReference",
+      "type": "object"
+    },
+    "ParseWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Anchor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "code": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "default": "WARNING",
+          "enum": [
+            "NOTE",
+            "WARNING",
+            "ERROR"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ParseWarning",
+      "type": "object"
+    },
+    "ParsedBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "block_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "block_type": {
+          "enum": [
+            "heading",
+            "paragraph",
+            "caption",
+            "table_cell",
+            "reference",
+            "code",
+            "other"
+          ],
+          "title": "Block Type",
+          "type": "string"
+        },
+        "heading_level": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading Level"
+        },
+        "parent_section_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Section Id"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "block_type",
+        "text",
+        "anchor"
+      ],
+      "title": "ParsedBlock",
+      "type": "object"
+    },
+    "ReferenceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "author_key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author Key"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "format_signature": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Format Signature",
+          "type": "string"
+        },
+        "numeric_index": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numeric Index"
+        },
+        "parse_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Parse Confidence",
+          "type": "number"
+        },
+        "raw_text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "reference_key": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference Key",
+          "type": "string"
+        },
+        "reference_style": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference Style",
+          "type": "string"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "maximum": 3000,
+              "minimum": 1600,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "year_suffix": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year Suffix"
+        }
+      },
+      "required": [
+        "reference_key",
+        "raw_text",
+        "anchor",
+        "reference_style",
+        "format_signature",
+        "parse_confidence"
+      ],
+      "title": "ReferenceEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "blocks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ParsedBlock"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "citation_style": {
+      "default": "unknown",
+      "enum": [
+        "numeric",
+        "author_year",
+        "mixed",
+        "unknown"
+      ],
+      "title": "Citation Style",
+      "type": "string"
+    },
+    "citations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CitationOccurrence"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "definitions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ObjectDefinition"
+      },
+      "title": "Definitions",
+      "type": "array"
+    },
+    "manifest": {
+      "$ref": "#/$defs/DocumentManifest"
+    },
+    "reference_entries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ReferenceEntry"
+      },
+      "title": "Reference Entries",
+      "type": "array"
+    },
+    "reference_section_anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Anchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "references": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ObjectReference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ParseWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest"
+  ],
+  "title": "ParsedDocument",
+  "type": "object"
+}

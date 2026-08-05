@@ -1,0 +1,8 @@
+Introduction
+Figure 1 shows the measured settlement trend [1].
+Figure 1. Measured settlement trend.
+Table 1 summarizes the monitoring points.
+Table 1. Monitoring point inventory.
+References
+[1] Smith J. Settlement monitoring. 2020.
+[2] Doe R. Uncited reference. 2021.

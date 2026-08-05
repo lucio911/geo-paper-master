@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-paper-master"
+version = "0.1.0"
+description = "Evidence-grounded geological paper review contracts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Geo Paper Master contributors" }]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "typer>=0.12,<1",
+  "PyYAML>=6,<7",
+  "python-docx>=1.1,<2",
+  "pdfplumber>=0.11,<1",
+  "rapidfuzz>=3.9,<4",
+]
+
+[project.optional-dependencies]
+corpus = ["httpx>=0.27,<1"]
+dev = [
+  "pytest>=8,<9",
+  "pytest-cov>=5,<7",
+  "respx>=0.21,<1",
+  "ruff>=0.6,<1",
+  "mypy>=1.11,<2",
+  "jsonschema>=4.23,<5",
+  "build>=1.2,<2",
+  "reportlab>=4,<5",
+]
+
+[project.scripts]
+geo-paper-master = "geo_paper_master.cli:app"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
